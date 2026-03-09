@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Selectify | Talent Intelligence Suite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer bg-glow-a"></div>
+<div class="bg-layer bg-glow-b"></div>
+
+<header class="hero-shell">
+    <div class="hero-content">
+        <p class="hero-kicker">AI Recruitment Platform</p>
+        <h1>Selectify Talent Intelligence</h1>
+        <p>Enterprise-grade resume screening with role-fit scoring, shortlist analytics, and high-signal candidate insights.</p>
+    </div>
+</header>
+
+<section id="login" class="section active">
+    <h2 class="section-title">Access Portal</h2>
+    <div class="login-grid">
+        <article class="card login-card">
+            <h3>User Workspace</h3>
+            <p>Upload candidate profile data and track visibility into recruitment pipelines.</p>
+            <button onclick="app.loginUser()">Continue as User</button>
+        </article>
+
+        <article class="card login-card">
+            <h3>Company Console</h3>
+            <p>Authenticate with company credentials to run analysis and manage shortlist decisions.</p>
+            <button onclick="app.showCompanyLogin()">Continue as Company</button>
+        </article>
+    </div>
+</section>
+
+<section id="company-login" class="section">
+    <h2 class="section-title">Company Authentication</h2>
+    <div class="card auth-card">
+        <p class="subtext">Credentials are stored locally in browser storage for demo purposes.</p>
+        <label for="companyUsername">Username</label>
+        <input type="text" id="companyUsername" placeholder="Enter company username">
+        <label for="companyPassword">Password</label>
+        <input type="password" id="companyPassword" placeholder="Enter company password">
+        <p id="authHint" class="hint"></p>
+        <button onclick="app.authenticateCompany()">Sign In</button>
+        <button class="ghost-btn" onclick="app.registerCompany()">Create / Update Credentials</button>
+        <button class="ghost-btn" onclick="app.showSection('login')">Back</button>
+    </div>
+</section>
+
+<nav class="navbar" id="navbar" style="display:none;">
+    <div class="brand-wrap">
+        <div class="logo">Select<span>ify</span></div>
+        <span id="roleBadge" class="role-badge">User</span>
+    </div>
+    <ul class="nav-links">
+        <li data-section="dashboard" onclick="app.showSection('dashboard')">Dashboard</li>
+        <li data-section="upload" onclick="app.showSection('upload')">Upload</li>
+        <li data-section="analyze" id="analyzeNav" onclick="app.showSection('analyze')">Analyze</li>
+        <li data-section="result" id="resultNav" onclick="app.showSection('result')">Results</li>
+        <li onclick="app.toggleTheme()">Theme</li>
+        <li onclick="app.logout()">Logout</li>
+    </ul>
+</nav>
+
+<section id="dashboard" class="section">
+    <h2 class="section-title">Recruitment Dashboard</h2>
+
+    <div class="stats-grid">
+        <article class="card stat-card">
+            <p>Total Resumes</p>
+            <h3 id="totalResumes">0</h3>
+        </article>
+        <article class="card stat-card company-only">
+            <p>Shortlisted</p>
+            <h3 id="shortlistedCount">0</h3>
+        </article>
+        <article class="card stat-card company-only">
+            <p>Rejected</p>
+            <h3 id="rejectedCount">0</h3>
+        </article>
+        <article class="card stat-card company-only">
+            <p>Shortlist Rate</p>
+            <h3 id="shortlistRate">0%</h3>
+        </article>
+    </div>
+
+    <div class="dashboard-grid">
+        <article class="card">
+            <h3>Pipeline Health</h3>
+            <div class="pipeline-row">
+                <span>Shortlisted</span>
+                <span id="pipelineShortlisted">0%</span>
+            </div>
+            <div class="progress"><div id="shortlistedBar" class="progress-bar"></div></div>
+            <div class="pipeline-row">
+                <span>Rejected</span>
+                <span id="pipelineRejected">0%</span>
+            </div>
+            <div class="progress"><div id="rejectedBar" class="progress-bar danger"></div></div>
+        </article>
+
+        <article class="card company-only">
+            <h3>Top Candidates</h3>
+            <div id="topCandidates" class="top-list"></div>
+        </article>
+    </div>
+
+    <article class="card">
+        <h3>Recent Uploads</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Skills</th>
+                    <th>Experience</th>
+                    <th>Uploaded</th>
+                </tr>
+                </thead>
+                <tbody id="recentUploads"></tbody>
+            </table>
+        </div>
+    </article>
+
+    <div class="actions company-only">
+        <button class="danger-btn" onclick="app.clearData()">Clear All Data</button>
+    </div>
+</section>
+
+<section id="upload" class="section">
+    <h2 class="section-title">Upload Resume</h2>
+    <div class="card form-card">
+        <label for="name">Candidate Name</label>
+        <input type="text" id="name" placeholder="e.g. Aditi Sharma">
+        <label for="skills">Skills Count</label>
+        <input type="number" id="skills" placeholder="e.g. 8" min="0">
+        <label for="exp">Experience (Years)</label>
+        <input type="number" id="exp" placeholder="e.g. 3" min="0">
+        <label for="resumeUrl">Resume Google Drive URL</label>
+        <input type="url" id="resumeUrl" placeholder="https://drive.google.com/...">
+        <button onclick="app.addResume()">Upload Resume</button>
+    </div>
+</section>
+
+<section id="analyze" class="section">
+    <h2 class="section-title">Role Requirement Analysis</h2>
+    <div class="card form-card">
+        <label for="reqSkills">Required Skills</label>
+        <input type="number" id="reqSkills" placeholder="e.g. 6" min="1">
+        <label for="minExp">Minimum Experience</label>
+        <input type="number" id="minExp" placeholder="e.g. 2" min="0">
+        <button onclick="app.analyze()">Run Analysis</button>
+    </div>
+</section>
+
+<section id="result" class="section">
+    <h2 class="section-title">Candidate Results</h2>
+
+    <div class="result-tools company-only">
+        <input type="text" id="searchInput" placeholder="Search candidate" onkeyup="app.searchCandidate()">
+        <select id="sortSelect" onchange="app.sortResults(this.value)">
+            <option value="score">Sort by Score</option>
+            <option value="skills">Sort by Skills</option>
+            <option value="exp">Sort by Experience</option>
+        </select>
+    </div>
+
+    <div id="resultSummary" class="summary company-only"></div>
+    <div id="resultsContainer" class="results-grid"></div>
+</section>
+
+<footer>
+    <p>(c) 2026 Selectify. Built for modern hiring teams.</p>
+</footer>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
